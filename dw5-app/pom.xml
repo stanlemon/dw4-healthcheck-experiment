@@ -41,10 +41,12 @@
                 <scope>import</scope>
             </dependency>
             <!--
-              Keep Logback on 1.5.x. Dropwizard 5.0.2's request log uses logback-access 2.0.x,
-              which reads PatternLayout.DEFAULT_CONVERTER_MAP. Logback 1.6 removed that field, so
-              the app fails at startup with NoSuchFieldError. renovate.json holds Logback below
-              1.6. DwApplicationTest starts the app with the real config.yml to catch this.
+              Keep Logback on 1.5.x. In Dropwizard 5.0.2, the request log class
+              LogbackAccessRequestLayout writes to ch.qos.logback.classic.PatternLayout.DEFAULT_CONVERTER_MAP.
+              Logback 1.6 removed that field, so the app fails at startup with NoSuchFieldError.
+              A newer logback-access does not fix this. Dropwizard 5.0.3 fixes it (dropwizard#11265).
+              renovate.json holds Logback below 1.6. DwApplicationTest starts the app with the
+              real config.yml to catch this.
             -->
             <dependency>
                 <groupId>ch.qos.logback</groupId>
