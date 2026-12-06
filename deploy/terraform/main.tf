@@ -13,10 +13,10 @@ resource "helm_release" "dw5_app" {
     file("${path.module}/../helm/healthy-app/values-dw5.yaml")
   ]
 
-  set {
+  set = [{
     name  = "replicaCount"
-    value = var.replica_count
-  }
+    value = tostring(var.replica_count)
+  }]
 
   depends_on = [kubernetes_namespace.demo]
 }
@@ -30,10 +30,10 @@ resource "helm_release" "spring4_app" {
     file("${path.module}/../helm/healthy-app/values-spring4.yaml")
   ]
 
-  set {
+  set = [{
     name  = "replicaCount"
-    value = var.replica_count
-  }
+    value = tostring(var.replica_count)
+  }]
 
   depends_on = [kubernetes_namespace.demo]
 }
