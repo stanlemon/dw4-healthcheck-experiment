@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.17.2"
+  required_version = ">= 1.17.3"
 
   required_providers {
     helm = {
@@ -8,7 +8,7 @@ terraform {
     }
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "~> 3.5"
+      version = "~> 3.6"
     }
   }
 }
